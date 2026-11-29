@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GRAVITYARD — Build, Break, Repeat | Physics Sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="stage" id="stage">
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <header class="topbar">
+    <div class="logo">GRAVITYARD <span>build &middot; break &middot; repeat</span></div>
+    <div class="chips">
+      <div class="chip"><b id="hud-score">0</b><i>score</i></div>
+      <div class="chip"><b id="hud-parts">0</b><i>parts</i></div>
+      <div class="chip"><b id="hud-broken">0</b><i>smashed</i></div>
+      <div class="chip gold"><b id="hud-goals">0/3</b><i>goals</i></div>
+      <div class="chip"><b id="hud-fps">60</b><i>fps</i></div>
+    </div>
+  </header>
+
+  <nav id="toolbar" aria-label="Build tools">
+    <div class="tool active" data-tool="grab"><span class="ic">&#9995;</span><em>Grab</em><kbd>1</kbd></div>
+    <div class="tool" data-tool="plank"><span class="ic">&#9472;</span><em>Plank</em><kbd>2</kbd></div>
+    <div class="tool" data-tool="crate"><span class="ic">&#9632;</span><em>Crate</em><kbd>3</kbd></div>
+    <div class="tool" data-tool="ball"><span class="ic">&#9679;</span><em>Ball</em><kbd>4</kbd></div>
+    <div class="tool" data-tool="wheel"><span class="ic">&#8857;</span><em>Wheel</em><kbd>5</kbd></div>
+    <div class="tool" data-tool="rope"><span class="ic">&#8767;</span><em>Rope</em><kbd>6</kbd></div>
+    <div class="tool" data-tool="balloon"><span class="ic">&#9675;</span><em>Balloon</em><kbd>7</kbd></div>
+    <div class="tool" data-tool="bomb"><span class="ic">&#10042;</span><em>Keg</em><kbd>8</kbd></div>
+    <div class="tool" data-tool="wind"><span class="ic">&#8811;</span><em>Wind</em><kbd>W</kbd></div>
+    <div class="tool" data-tool="quake"><span class="ic">&#9783;</span><em>Quake</em><kbd>Q</kbd></div>
+    <div class="tool" data-tool="erase"><span class="ic">&#10005;</span><em>Erase</em><kbd>9</kbd></div>
+    <div id="material-row">
+      <div class="mat active" data-mat="wood" title="Pine — light, snaps under stress">Pine</div>
+      <div class="mat" data-mat="steel" title="Steel — heavy, nearly unbreakable">Steel</div>
+      <div class="mat" data-mat="glass" title="Glass — beautiful and fragile">Glass</div>
+    </div>
+  </nav>
+
+  <aside id="goals" aria-label="Challenges">
+    <h2>CHALLENGES</h2>
+    <div class="goal" id="goal-topple">
+      <div class="ghead"><b>Topple the tower</b><span class="tag">0%</span></div>
+      <p>Knock the red target crate off its perch</p>
+      <div class="bar"><i style="width:0%"></i></div>
+      <div class="pts">+500</div>
+    </div>
+    <div class="goal" id="goal-span">
+      <div class="ghead"><b>Span the gap</b><span class="tag">0%</span></div>
+      <p>Get any part across the water to the far bank</p>
+      <div class="bar"><i style="width:0%"></i></div>
+      <div class="pts">+500</div>
+    </div>
+    <div class="goal" id="goal-basket">
+      <div class="ghead"><b>Sink the basket</b><span class="tag">0%</span></div>
+      <p>Land a ball in the hoop on the right</p>
+      <div class="bar"><i style="width:0%"></i></div>
+      <div class="pts">+500</div>
+    </div>
+    <div class="tip">Tip: planks weld where they land. Tie a balloon to a crate and watch it fly. Kegs chain-react.</div>
+  </aside>
+
+  <footer class="bottombar">
+    <div class="presets">
+      <button id="preset-tower">Tower</button>
+      <button id="preset-bridge">Bridge</button>
+      <button id="preset-catapult">Catapult</button>
+      <button id="preset-car">Cart</button>
+      <button id="preset-dominos">Dominos</button>
+      <button id="preset-clear" class="danger">Clear</button>
+    </div>
+    <div class="controls">
+      <button id="btn-drive-left">&#9664; Drive</button>
+      <button id="btn-drive-right">Drive &#9654;</button>
+      <button id="btn-pause">&#9208; Pause</button>
+      <button id="btn-sound">&#128266; Sound on</button>
+      <label>Gravity <input id="gravity" type="range" min="0" max="1960" step="20" value="980"> <span id="gravity-val">100%</span></label>
+      <label>Speed <input id="speed" type="range" min="0.2" max="2" step="0.1" value="1"> <span id="speed-val">1.0x</span></label>
+    </div>
+    <div id="tool-hint">Grab — drag parts around, fling them, tap a keg to light it</div>
+  </footer>
+
+  <div id="toast"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

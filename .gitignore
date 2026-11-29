@@ -1,0 +1,8 @@
+kit.tar.gz
+best-physics-sandbox-game-20261129-0300-kit/
+out/
+node_modules/
+simtest*.mjs
+shot.mjs
+playtest.mjs
+serve.log
